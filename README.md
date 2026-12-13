@@ -1,8 +1,8 @@
 # 1KOMMA5° Dynamic Pulse
 
-Tarif dynamique + Heartbeat (gestion énergie)
+Dynamic electricity tariff and Heartbeat energy management from 1KOMMA5°.
 
-_Intégration 1KOMMA5° Dynamic Pulse pour Gladys Assistant._
+_Intégration 1KOMMA5° Dynamic Pulse pour Gladys Assistant : tarif dynamique et Heartbeat._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

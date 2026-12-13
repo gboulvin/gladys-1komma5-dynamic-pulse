@@ -13,5 +13,19 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the 1KOMMA5° Dynamic Pulse integration, created from the Gladys JavaScript template.
+- Cloud access to the 1KOMMA5° account through a refresh token (the vendor login now shows a captcha), with the rotated token kept in `/data`.
+- One device per system: current all-in and spot price, "below the 24 h average" and "in the cheapest window" flags, solar, grid, house and battery values, and the "Heartbeat online" state.
+- Scene triggers: negative price started, price below average, cheapest window started.
+- Scene actions: refresh prices, find the cheapest window, set the Heartbeat automatic mode.
+- Dashboard widget "Energy overview" and the "Test the connection" button.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-1komma5-dynamic-pulse/commits/main

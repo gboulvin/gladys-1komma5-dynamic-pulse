@@ -3,79 +3,119 @@
   "type": "device",
   "name": "1KOMMA5° Dynamic Pulse",
   "description": {
-    "en": "Tarif dynamique + Heartbeat (gestion énergie)",
-    "fr": "Intégration 1KOMMA5° Dynamic Pulse pour Gladys Assistant.",
-    "de": "1KOMMA5° Dynamic Pulse-Integration für Gladys Assistant.",
-    "es": "Integración de 1KOMMA5° Dynamic Pulse para Gladys Assistant."
+    "en": "Dynamic tariff prices and Heartbeat energy data from 1KOMMA5°",
+    "fr": "Tarif dynamique et données énergie Heartbeat de 1KOMMA5°",
+    "de": "Dynamischer Stromtarif und Heartbeat-Energiedaten von 1KOMMA5°",
+    "es": "Tarifa dinámica y datos de energía Heartbeat de 1KOMMA5°"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-1komma5-dynamic-pulse:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-1komma5-dynamic-pulse/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration reads your 1KOMMA5° account through the cloud. The vendor login page uses a captcha, so paste a refresh token obtained once with the community tool onekommafive-login (see the documentation).",
+        "fr": "L'intégration lit votre compte 1KOMMA5° via le cloud. La page de connexion du fabricant utilise un captcha : collez un jeton de rafraîchissement obtenu une fois avec l'outil communautaire onekommafive-login (voir la documentation).",
+        "de": "Die Integration liest Ihr 1KOMMA5°-Konto über die Cloud. Die Anmeldeseite nutzt ein Captcha: Fügen Sie einen einmalig mit dem Community-Tool onekommafive-login erzeugten Refresh-Token ein (siehe Dokumentation).",
+        "es": "La integración lee su cuenta de 1KOMMA5° a través de la nube. La página de inicio de sesión usa un captcha: pegue un token de actualización obtenido una vez con la herramienta comunitaria onekommafive-login (vea la documentación)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/mrebbert/1komma5-api",
+          "label": {
+            "en": "Unofficial API client and login tool",
+            "fr": "Client d'API non officiel et outil de connexion",
+            "de": "Inoffizieller API-Client und Login-Tool",
+            "es": "Cliente de API no oficial y herramienta de acceso"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "OAuth refresh token of your 1KOMMA5° account.",
+        "fr": "Jeton OAuth de rafraîchissement de votre compte 1KOMMA5°.",
+        "de": "OAuth-Refresh-Token Ihres 1KOMMA5°-Kontos.",
+        "es": "Token OAuth de actualización de su cuenta de 1KOMMA5°."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "system_id",
+      "type": "string",
+      "label": {
+        "en": "System ID (optional)",
+        "fr": "ID du système (facultatif)",
+        "de": "System-ID (optional)",
+        "es": "ID del sistema (opcional)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Only use this system. Leave empty to use every system of the account.",
+        "fr": "Utiliser uniquement ce système. Vide : tous les systèmes du compte.",
+        "de": "Nur dieses System verwenden. Leer: alle Systeme des Kontos.",
+        "es": "Usar solo este sistema. Vacío: todos los sistemas de la cuenta."
+      },
+      "placeholder": {
+        "en": "e.g. 3f2b9c1e-…",
+        "fr": "ex. 3f2b9c1e-…",
+        "de": "z. B. 3f2b9c1e-…",
+        "es": "p. ej. 3f2b9c1e-…"
+      },
+      "required": false
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "cheapest_window_minutes",
+      "type": "number",
+      "label": {
+        "en": "Cheapest window (min)",
+        "fr": "Créneau le moins cher (min)",
+        "de": "Günstigstes Fenster (Min.)",
+        "es": "Franja más barata (min)"
+      },
+      "description": {
+        "en": "Length of the cheapest window looked for in the next 24 hours.",
+        "fr": "Durée du créneau le moins cher cherché dans les 24 prochaines heures.",
+        "de": "Dauer des günstigsten Fensters in den nächsten 24 Stunden.",
+        "es": "Duración de la franja más barata buscada en las próximas 24 horas."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 60,
+      "min": 15,
+      "max": 480
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +125,409 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "negative_price_started",
+      "label": {
+        "en": "Negative price started",
+        "fr": "Prix négatif commencé",
+        "de": "Negativer Preis beginnt",
+        "es": "Comienza precio negativo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The electricity price just became negative.",
+        "fr": "Le prix de l'électricité vient de devenir négatif.",
+        "de": "Der Strompreis ist gerade negativ geworden.",
+        "es": "El precio de la electricidad acaba de ser negativo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "price_below_average",
+      "label": {
+        "en": "Price below average",
+        "fr": "Prix sous la moyenne",
+        "de": "Preis unter dem Durchschnitt",
+        "es": "Precio por debajo de la media"
+      },
+      "description": {
+        "en": "The price just dropped below the average of the next 24 hours.",
+        "fr": "Le prix vient de passer sous la moyenne des 24 prochaines heures.",
+        "de": "Der Preis ist unter den Durchschnitt der nächsten 24 Stunden gefallen.",
+        "es": "El precio acaba de bajar de la media de las próximas 24 horas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "24 h average (EUR/kWh)",
+            "fr": "Moyenne 24 h (EUR/kWh)",
+            "de": "24-h-Durchschnitt (EUR/kWh)",
+            "es": "Media 24 h (EUR/kWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cheapest_window_started",
+      "label": {
+        "en": "Cheapest window started",
+        "fr": "Créneau le moins cher commencé",
+        "de": "Günstigstes Fenster beginnt",
+        "es": "Comienza la franja más barata"
+      },
+      "description": {
+        "en": "The cheapest window of the next 24 hours has just begun.",
+        "fr": "Le créneau le moins cher des 24 prochaines heures commence.",
+        "de": "Das günstigste Fenster der nächsten 24 Stunden hat begonnen.",
+        "es": "Acaba de empezar la franja más barata de las próximas 24 horas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "window_end",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Window end (ISO time)",
+            "fr": "Fin du créneau (heure ISO)",
+            "de": "Ende des Fensters (ISO-Zeit)",
+            "es": "Fin de la franja (hora ISO)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh prices",
+        "fr": "Actualiser les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar precios"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the current price now and return it.",
+        "fr": "Lit le prix actuel maintenant et le renvoie.",
+        "de": "Liest den aktuellen Preis jetzt und gibt ihn zurück.",
+        "es": "Lee el precio actual ahora y lo devuelve."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "spot_price",
+          "type": "number",
+          "label": {
+            "en": "Spot price (EUR/kWh)",
+            "fr": "Prix spot (EUR/kWh)",
+            "de": "Spotpreis (EUR/kWh)",
+            "es": "Precio spot (EUR/kWh)"
+          }
+        },
+        {
+          "key": "below_average",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Below average",
+            "fr": "Sous la moyenne",
+            "de": "Unter Durchschnitt",
+            "es": "Bajo la media"
+          }
+        },
+        {
+          "key": "cheapest_now",
+          "type": "boolean",
+          "label": {
+            "en": "In cheapest window",
+            "fr": "Dans le créneau le moins cher",
+            "de": "Im günstigsten Fenster",
+            "es": "En la franja más barata"
+          }
+        }
+      ]
+    },
+    {
+      "key": "find_cheapest_window",
+      "label": {
+        "en": "Find the cheapest window",
+        "fr": "Trouver le créneau le moins cher",
+        "de": "Günstigstes Fenster finden",
+        "es": "Buscar la franja más barata"
+      },
+      "description": {
+        "en": "Find the cheapest period of a given length, to start a device then.",
+        "fr": "Trouve la période la moins chère d'une durée donnée, pour lancer un appareil.",
+        "de": "Findet den günstigsten Zeitraum gegebener Dauer, um ein Gerät zu starten.",
+        "es": "Encuentra el periodo más barato de una duración dada para iniciar un aparato."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          },
+          "required": true,
+          "default": 60,
+          "min": 15,
+          "max": 480
+        },
+        {
+          "key": "within_hours",
+          "type": "number",
+          "label": {
+            "en": "Within (hours)",
+            "fr": "Dans les (heures)",
+            "de": "Innerhalb (Stunden)",
+            "es": "En las próximas (horas)"
+          },
+          "required": false,
+          "default": 24,
+          "min": 1,
+          "max": 36
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Window found",
+            "fr": "Créneau trouvé",
+            "de": "Fenster gefunden",
+            "es": "Franja encontrada"
+          }
+        },
+        {
+          "key": "start",
+          "type": "string",
+          "label": {
+            "en": "Start (ISO time)",
+            "fr": "Début (heure ISO)",
+            "de": "Beginn (ISO-Zeit)",
+            "es": "Inicio (hora ISO)"
+          }
+        },
+        {
+          "key": "end",
+          "type": "string",
+          "label": {
+            "en": "End (ISO time)",
+            "fr": "Fin (heure ISO)",
+            "de": "Ende (ISO-Zeit)",
+            "es": "Fin (hora ISO)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price (EUR/kWh)",
+            "fr": "Prix moyen (EUR/kWh)",
+            "de": "Durchschnittspreis (EUR/kWh)",
+            "es": "Precio medio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "starts_in_minutes",
+          "type": "number",
+          "label": {
+            "en": "Starts in (min)",
+            "fr": "Commence dans (min)",
+            "de": "Beginnt in (Min.)",
+            "es": "Empieza en (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_auto_mode",
+      "label": {
+        "en": "Heartbeat automatic mode",
+        "fr": "Mode automatique Heartbeat",
+        "de": "Heartbeat-Automatikmodus",
+        "es": "Modo automático Heartbeat"
+      },
+      "description": {
+        "en": "Turn the Heartbeat AI automatic mode on or off.",
+        "fr": "Active ou désactive le mode automatique de l'IA Heartbeat.",
+        "de": "Schaltet den Automatikmodus der Heartbeat-KI ein oder aus.",
+        "es": "Activa o desactiva el modo automático de la IA Heartbeat."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "Automatic mode on",
+            "fr": "Mode automatique actif",
+            "de": "Automatikmodus an",
+            "es": "Modo automático activo"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "auto_mode",
+          "type": "boolean",
+          "label": {
+            "en": "Automatic mode on",
+            "fr": "Mode automatique actif",
+            "de": "Automatikmodus an",
+            "es": "Modo automático activo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_overview",
+      "label": {
+        "en": "Energy overview",
+        "fr": "Vue d'ensemble énergie",
+        "de": "Energieübersicht",
+        "es": "Resumen de energía"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current price, solar, battery, cheapest window and Heartbeat status.",
+        "fr": "Prix actuel, solaire, batterie, créneau le moins cher et état Heartbeat.",
+        "de": "Aktueller Preis, Solar, Batterie, günstigstes Fenster und Heartbeat-Status.",
+        "es": "Precio actual, solar, batería, franja más barata y estado de Heartbeat."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
   ]
 }
