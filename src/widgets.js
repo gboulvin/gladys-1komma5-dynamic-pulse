@@ -18,8 +18,17 @@ const yesNo = (flag, yes, no) => ({
   color: flag ? WIDGET_COLORS.SUCCESS : WIDGET_COLORS.NEUTRAL,
 });
 
+// Intl formatters hold native memory the GC does not see: build one per
+// language once and reuse it, rather than at every widget render.
+const timeFormats = new Map();
+
 function formatTime(date, language) {
-  return new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(date);
+  let format = timeFormats.get(language);
+  if (!format) {
+    format = new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' });
+    timeFormats.set(language, format);
+  }
+  return format.format(date);
 }
 
 export const WIDGETS = {
