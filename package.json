@@ -1,6 +1,6 @@
 {
   "name": "gladys-1komma5-dynamic-pulse",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
   "type": "module",
